@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Guía de Estudio — Democracia Griega</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap');
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C76A;
+    --navy: #0D1B3E;
+    --navy-mid: #1A2F5E;
+    --navy-light: #243A72;
+    --cream: #F5F0E8;
+    --cream-dark: #EDE5D4;
+    --white: #FEFCF8;
+    --text: #1A1A2E;
+    --text-light: #4A4A6A;
+    --green: #2D7A4F;
+    --red: #8B2E2E;
+    --progress-bg: rgba(201,168,76,0.2);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    padding: 28px 24px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 50%;
+    width: 120px; height: 120px;
+    border: 1px solid var(--gold-light);
+    border-radius: 50%;
+    opacity: 0.1;
+    transform: translateX(-50%);
+  }
+  .header-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  header p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+  }
+  .header-badge {
+    display: inline-block;
+    margin-top: 14px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 2px;
+  }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: var(--navy-mid);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-label { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: 1px; white-space: nowrap; }
+  .progress-track { flex: 1; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--gold); border-radius: 2px; transition: width 0.5s ease; width: 0%; }
+  .progress-pct { font-size: 11px; color: var(--gold); font-weight: 700; }
+
+  /* NAV TABS */
+  .tabs {
+    display: flex;
+    background: var(--navy-mid);
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 2px solid var(--gold);
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 12px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* MAIN CONTENT */
+  main { padding: 0 0 80px; }
+  .section { display: none; padding: 20px 16px; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .section-desc {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 14px;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 2px 8px rgba(13,27,62,0.08);
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon { font-size: 18px; }
+  .card p, .card li {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--text-light);
+  }
+  .card ul { padding-left: 18px; }
+  .card li { margin-bottom: 4px; }
+  .highlight {
+    background: linear-gradient(120deg, rgba(201,168,76,0.2) 0%, rgba(201,168,76,0.05) 100%);
+    border-left-color: var(--navy);
+  }
+  .card.danger { border-left-color: var(--red); }
+  .card.success { border-left-color: var(--green); }
+
+  /* ACCORDION */
+  .accordion { margin-bottom: 10px; }
+  .accordion-header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 14px 18px;
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: background 0.2s;
+  }
+  .accordion-header.closed { border-radius: 6px; }
+  .accordion-header:active { background: var(--navy-light); }
+  .accordion-arrow { transition: transform 0.3s; font-size: 12px; color: var(--gold); }
+  .accordion-header.closed .accordion-arrow { transform: rotate(0deg); }
+  .accordion-header:not(.closed) .accordion-arrow { transform: rotate(180deg); }
+  .accordion-body {
+    background: var(--white);
+    border: 1px solid rgba(13,27,62,0.1);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    padding: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-light);
+    display: none;
+  }
+  .accordion-body.open { display: block; }
+  .accordion-body strong { color: var(--navy); }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--navy));
+  }
+  .timeline-item { position: relative; margin-bottom: 20px; }
+  .timeline-dot {
+    position: absolute;
+    left: -22px;
+    top: 4px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+  .timeline-date {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 5px;
+  }
+  .timeline-text { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+
+  /* QUIZ */
+  .quiz-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(13,27,62,0.1);
+  }
+  .quiz-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+  .quiz-q-number {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-option {
+    padding: 12px 16px;
+    border-radius: 6px;
+    border: 2px solid rgba(13,27,62,0.15);
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--cream);
+    color: var(--text);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .quiz-option:active { transform: scale(0.98); }
+  .quiz-option.correct { background: rgba(45,122,79,0.1); border-color: var(--green); color: var(--green); font-weight: 700; }
+  .quiz-option.wrong { background: rgba(139,46,46,0.1); border-color: var(--red); color: var(--red); }
+  .quiz-option.disabled { pointer-events: none; opacity: 0.5; }
+  .quiz-feedback {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.6;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct-fb { background: rgba(45,122,79,0.1); color: var(--green); border-left: 3px solid var(--green); }
+  .quiz-feedback.wrong-fb { background: rgba(139,46,46,0.1); color: var(--red); border-left: 3px solid var(--red); }
+  .quiz-score {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 16px;
+    display: none;
+  }
+  .quiz-score.show { display: block; }
+  .score-number { font-size: 48px; font-family: 'Playfair Display', serif; color: var(--gold); font-weight: 900; }
+  .score-label { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+  .btn-reset {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 12px;
+  }
+
+  /* ESSAY STRUCTURE */
+  .essay-section-block {
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .essay-section-header {
+    padding: 14px 18px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .essay-section-header.intro { background: var(--navy); color: var(--white); }
+  .essay-section-header.body { background: var(--navy-light); color: var(--white); }
+  .essay-section-header.conclusion { background: var(--gold); color: var(--navy); }
+  .essay-section-content {
+    background: var(--white);
+    padding: 16px 18px;
+    border: 1px solid rgba(13,27,62,0.1);
+    border-top: none;
+  }
+  .essay-section-content p { font-size: 13px; line-height: 1.7; color: var(--text-light); margin-bottom: 10px; }
+  .essay-section-content p:last-child { margin-bottom: 0; }
+  .essay-checklist { list-style: none; padding: 0; }
+  .essay-checklist li {
+    font-size: 13px;
+    padding: 7px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--text-light);
+    border-bottom: 1px solid var(--cream-dark);
+    line-height: 1.5;
+  }
+  .essay-checklist li:last-child { border-bottom: none; }
+  .check-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+  /* CONCEPTS GRID */
+  .concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .concept-item {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(13,27,62,0.07);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .concept-item:active { border-color: var(--gold); transform: scale(0.97); }
+  .concept-icon { font-size: 26px; margin-bottom: 6px; }
+  .concept-name { font-size: 12px; font-weight: 700; color: var(--navy); letter-spacing: 0.5px; margin-bottom: 3px; }
+  .concept-def { font-size: 11px; color: var(--text-light); line-height: 1.4; display: none; }
+  .concept-item.revealed .concept-def { display: block; }
+  .concept-item.revealed { border-color: var(--gold); background: linear-gradient(135deg, var(--white), var(--cream)); }
+  .tap-hint { font-size: 11px; color: var(--text-light); text-align: center; margin-bottom: 14px; }
+
+  /* SOURCES */
+  .source-item {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--gold);
+    font-size: 12.5px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+  .source-item strong { color: var(--navy); display: block; margin-bottom: 2px; }
+
+  /* FLOATING SCORE */
+  .floating-score {
+    position: fixed;
+    bottom: 20px;
+    right: 16px;
+    background: var(--navy);
+    color: var(--gold);
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 15px;
+    box-shadow: 0 4px 16px rgba(13,27,62,0.35);
+    z-index: 100;
+    font-family: 'Playfair Display', serif;
+    border: 2px solid var(--gold);
+    line-height: 1;
+  }
+  .floating-score span { font-size: 8px; font-weight: 400; color: rgba(255,255,255,0.5); letter-spacing: 1px; }
+
+  /* RUBRIC */
+  .rubric-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .rubric-table th {
+    background: var(--navy);
+    color: var(--gold);
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .rubric-table td { padding: 10px 12px; border-bottom: 1px solid var(--cream-dark); vertical-align: top; line-height: 1.5; color: var(--text-light); background: var(--white); }
+  .rubric-table tr:nth-child(even) td { background: var(--cream); }
+  .rubric-pts { font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .rubric-wrap { border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(13,27,62,0.1); margin-bottom: 16px; overflow-x: auto; }
+
+  /* SEPARATOR */
+  .sep { height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); margin: 20px 0; opacity: 0.4; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">Historia General del Derecho — Fidélitas Virtual</div>
+  <h1>La Democracia Griega<br>y su Legado Jurídico</h1>
+  <p>Guía de estudio interactiva · Semana 4</p>
+  <div class="header-badge">Ensayo #1 — 10%</div>
+</header>
+
+<div class="progress-bar-wrap">
+  <span class="progress-label">Progreso</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-pct" id="progressPct">0%</span>
+</div>
+
+<div class="tabs" id="tabsContainer">
+  <div class="tab active" data-tab="intro">Ensayo</div>
+  <div class="tab" data-tab="contexto">Contexto</div>
+  <div class="tab" data-tab="conceptos">Conceptos</div>
+  <div class="tab" data-tab="timeline">Cronología</div>
+  <div class="tab" data-tab="leyes">Leyes</div>
+  <div class="tab" data-tab="quiz">Quiz</div>
+  <div class="tab" data-tab="fuentes">Fuentes</div>
+</div>
+
+<main>
+
+<!-- ======= SECCIÓN: ENSAYO ======= -->
+<div class="section active" id="section-intro">
+  <div class="section-title">Tu hoja de ruta para el ensayo</div>
+  <div class="section-desc">Analiza los requisitos, la rúbrica y la estructura sugerida antes de comenzar a redactar.</div>
+
+  <div class="card highlight">
+    <div class="card-title"><span class="icon">🎯</span> Tema central</div>
+    <p><strong>El origen de la democracia en Grecia y su influencia en las democracias actuales.</strong></p>
+    <p style="margin-top:8px;">Mínimo 3 páginas · Formato Word · Normativa APA vigente · Valor: 10%</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">💡</span> Hipótesis sugerida</div>
+    <p>La democracia ateniense, aunque limitada en su aplicación, sentó los principios fundamentales de participación ciudadana, supremacía de la ley escrita y representación política que estructuran los sistemas democráticos contemporáneos.</p>
+  </div>
+
+  <div class="sep"></div>
+
+  <div class="essay-section-block">
+    <div class="essay-section-header intro">📖 Introducción</div>
+    <div class="essay-section-content">
+      <ul class="essay-checklist">
+        <li><span class="check-icon">✅</span> Presentar el tema: Grecia como cuna de la democracia occidental</li>
+        <li><span class="check-icon">✅</span> Plantear tu hipótesis o tesis claramente</li>
+        <li><span class="check-icon">✅</span> Mencionar los autores principales (Guier, Fournier, León)</li>
+        <li><span class="check-icon">✅</span> Indicar la estructura del ensayo</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="essay-section-block">
+    <div class="essay-section-header body">📝 Desarrollo — 3 argumentos clave</div>
+    <div class="essay-section-content">
+      <ul class="essay-checklist">
+        <li><span class="check-icon">🔵</span> <strong>Argumento 1:</strong> El espíritu democrático griego — polis, ausencia de casta sacerdotal, participación popular, no concepción divina del Derecho</li>
+        <li><span class="check-icon">🔵</span> <strong>Argumento 2:</strong> Reformas legislativas (Licurgo → Dracón → Solón) como evolución hacia derechos ciudadanos</li>
+        <li><span class="check-icon">🔵</span> <strong>Argumento 3:</strong> Legado en el Derecho Público moderno — sistemas representativos, leyes escritas, instituciones como la Asamblea y el Tribunal</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="essay-section-block">
+    <div class="essay-section-header conclusion">🏛 Conclusión</div>
+    <div class="essay-section-content">
+      <ul class="essay-checklist">
+        <li><span class="check-icon">✅</span> Retomar la hipótesis y confirmarla con los argumentos desarrollados</li>
+        <li><span class="check-icon">✅</span> Señalar la influencia concreta en democracias actuales</li>
+        <li><span class="check-icon">✅</span> Reflexión personal o cierre con Fioravanti (capítulo 1)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <div class="section-title" style="font-size:17px;margin-bottom:14px;">Rúbrica de evaluación</div>
+  <div class="rubric-wrap">
+    <table class="rubric-table">
+      <tr><th>Criterio</th><th>Pts</th></tr>
+      <tr><td>Extensión mínima (3 páginas)</td><td class="rubric-pts">2</td></tr>
+      <tr><td>Título e introducción completos</td><td class="rubric-pts">2</td></tr>
+      <tr><td>Capacidad argumentativa con citas</td><td class="rubric-pts">2</td></tr>
+      <tr><td>Jerarquía y orden de ideas</td><td class="rubric-pts">2</td></tr>
+      <tr><td>Conclusiones sólidas y relacionadas</td><td class="rubric-pts">2</td></tr>
+      <tr><td>Citación APA correcta</td><td class="rubric-pts">2</td></tr>
+      <tr><td>Ortografía y redacción</td><td class="rubric-pts">2</td></tr>
+      <tr><td><strong>Total</strong></td><td class="rubric-pts"><strong>14→10</strong></td></tr>
+    </table>
+  </div>
+
+  <div class="card success">
+    <div class="card-title"><span class="icon">📚</span> Lectura obligatoria</div>
+    <p>Fioravanti, M. (2011). <em>Constitución. De la Antigüedad a nuestros días</em>. Editorial Trotta. Capítulo 1 — disponible en e-libro Fidélitas.</p>
+  </div>
+</div>
+
+<!-- ======= SECCIÓN: CONTEXTO ======= -->
+<div class="section" id="section-contexto">
+  <div class="section-title">Contexto histórico de Grecia</div>
+  <div class="section-desc">Conoce los fundamentos geográficos y culturales que hicieron posible la democracia.</div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🗺️</span> Geografía y política</div>
+    <p>Grecia es un país muy montañoso con pequeños valles aislados. Esto impidió la formación de un Estado unitario y favoreció el surgimiento de múltiples <strong>ciudades-estado independientes (polis)</strong>. La proximidad al mar hizo a los griegos un pueblo marítimo y comerciante.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🧬</span> Origen del pueblo griego</div>
+    <p>El pueblo griego se formó por cuatro migraciones del norte, reconocidas en este orden:</p>
+    <ul style="margin-top:8px;">
+      <li><strong>Jonios</strong> — los primeros, conquistaron a los pelasgos</li>
+      <li><strong>Aqueos</strong> — alcanzaron alta cultura (época de Troya)</li>
+      <li><strong>Dorios</strong> — llegaron en estado semi-bárbaro, causaron retroceso de ~3 siglos</li>
+      <li><strong>Elios</strong> — los menos importantes</li>
+    </ul>
+  </div>
+
+  <div class="card highlight">
+    <div class="card-title"><span class="icon">🏛️</span> Espíritu democrático</div>
+    <p>Desde sus inicios, Grecia mostró rasgos únicos que la diferencian de otras civilizaciones antiguas:</p>
+    <ul style="margin-top:8px;">
+      <li>No existió casta sacerdotal que monopolizara el poder</li>
+      <li>Los jefes de Estado tenían facultades limitadas</li>
+      <li>El pueblo participó en asuntos públicos desde el principio</li>
+      <li>Los reyes no tenían carácter divino</li>
+      <li><strong>No existió la concepción divina del Derecho</strong></li>
+    </ul>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      Las Polis Griegas <span class="accordion-arrow">▲</span>
+    </div>
+    <div class="accordion-body open">
+      Las polis eran ciudades-estado <strong>totalmente independientes</strong>. Tras la desaparición de la civilización micénica, los griegos formaron pequeñas comunidades que en el siglo VIII a.C. evolucionaron hacia ciudades. Las dos más importantes fueron <strong>Atenas</strong> y <strong>Esparta</strong>, con sistemas jurídicos muy distintos entre sí.
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header closed" onclick="toggleAccordion(this)">
+      Grecia como fuente del Derecho Público moderno <span class="accordion-arrow">▲</span>
+    </div>
+    <div class="accordion-body">
+      Según Fournier (2010), Grecia y especialmente Atenas es <strong>"la fuente primaria de nuestro Derecho Público"</strong>, de los gobiernos modernos organizados a partir de la intervención de los ciudadanos en su manejo. Este es uno de los argumentos más poderosos para el ensayo.
+    </div>
+  </div>
+</div>
+
+<!-- ======= SECCIÓN: CONCEPTOS ======= -->
+<div class="section" id="section-conceptos">
+  <div class="section-title">Conceptos clave</div>
+  <p class="tap-hint">👆 Toca cada concepto para revelar su definición</p>
+
+  <div class="concept-grid">
+    <div class="concept-item" onclick="revealConcept(this)">
+      <div class="concept-icon">🏛️</div>
+      <div class="concept-name">Polis</div>
+      <div class="concept-def">Ciudad-estado griega independiente. Unidad política fundamental de la Antigua Grecia.</div>
+    </div>
+    <div class="concept-item" onclick="revealConcept(this)">
+      <div class="concept-icon">⚖️</div>
+      <div class="concept-name">Bulé</div>
+      <div class="concept-def">Consejo de los 500. Elaboraba leyes y tomaba decisiones sobre política exterior, finanzas y justicia. Ciudadanos mayores de 30 años.</div>
+    </div>
+    <div class="concept-item" onclick="revealConcept(this)">
+      <div class="concept-icon">🗳️</div>
+      <div class="concept-name">Eclasia</div>
+      <div class="concept-def">Asamblea Popular. Órgano donde todos los ciudadanos votaban las leyes.</div>
+    </div>
+    <div class="concept-item" onclick="revealConcept(this)">
+      <div class="concept-icon">👨‍⚖️</div>
+      <div class="concept-name">Heliastas</div>
+      <div class="concept-def">Tribunal integrado por ciudadanos mayores de 15 años que juzgaban asuntos civiles y penales.</div>
+    </div>
+    <div class="concept-item" onclick="revealConcept(this)">
+      <div class="concept-icon">🔱</div>
+      <div class="concept-name">Éforos</div>
+      <div class="concept-def">Cinco "sobreveedores" espartanos elegidos por un año. Controlaban la moral, las relaciones internacionales y podían actuar como jueces civiles.</div>
+    </div>
+    <div class="concept-item" onclick="revealConcept(this)">
+      <div class="concept-icon">👑</div>
+      <div class="concept-name">Gerusia</div>
+      <div class="concept-def">Consejo espartano de 28 miembros nobles mayores de 60 años. Preparaba los asuntos para la Asamblea.</div>
+    </div>
+    <div class="concept-item" onclick="revealConcept(this)">
+      <div class="concept-icon">⚔️</div>
+      <div class="concept-name">Estrategas</div>
+      <div class="concept-def">Máximos dirigentes de la polis. Cargo elegido por cada una de las 10 tribus atenienses.</div>
+    </div>
+    <div class="concept-item" onclick="revealConcept(this)">
+      <div class="concept-icon">📜</div>
+      <div class="concept-name">Código de Dracón</div>
+      <div class="concept-def">Primera legislación escrita ateniense (s. VII a.C.). Extremadamente severa: pena de muerte para casi todos los delitos.</div>
+    </div>
+    <div class="concept-item" onclick="revealConcept(this)">
+      <div class="concept-icon">🕊️</div>
+      <div class="concept-name">Código de Solón</div>
+      <div class="concept-def">Reforma del s. VI a.C. que derogó las leyes draconianas, abolió prisión por deudas, creó derechos hereditarios femeninos y amplió la participación política.</div>
+    </div>
+    <div class="concept-item" onclick="revealConcept(this)">
+      <div class="concept-icon">🌿</div>
+      <div class="concept-name">Leyes de Gortina</div>
+      <div class="concept-def">Encontradas en la isla de Creta. Daban casi idénticos derechos a ambos cónyuges en temas patrimoniales y divorcio.</div>
+    </div>
+    <div class="concept-item" onclick="revealConcept(this)">
+      <div class="concept-icon">⛵</div>
+      <div class="concept-name">Leyes Rodias</div>
+      <div class="concept-def">Isla de Rodas. Legislación comercial más importante de la Antigüedad. Origen del seguro marítimo y el derecho de echazón.</div>
+    </div>
+    <div class="concept-item" onclick="revealConcept(this)">
+      <div class="concept-icon">🛡️</div>
+      <div class="concept-name">Licurgo</div>
+      <div class="concept-def">Legislador espartano (s. IX a.C.). Formalizó las costumbres y creó las bases de la Constitución espartana, con reglas de vida sencilla y disciplina.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⚠️</span> Estructura social en Esparta</div>
+    <ul>
+      <li><strong>Espartanos</strong> — ciudadanos plenos, elegibles para cargos públicos</li>
+      <li><strong>Periecas</strong> — libres pero sin derechos políticos, practicaban comercio</li>
+      <li><strong>Ilotas</strong> — siervos y esclavos adscritos a la tierra, tratados con crueldad</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ======= SECCIÓN: CRONOLOGÍA ======= -->
+<div class="section" id="section-timeline">
+  <div class="section-title">Cronología del Derecho Griego</div>
+  <div class="section-desc">Recorre la evolución jurídica griega en orden histórico.</div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Siglo XII – IX a.C.</div>
+      <div class="timeline-title">Período de las invasiones</div>
+      <div class="timeline-text">Las cuatro oleadas migratorias (jonios, aqueos, dorios, elios) conforman el pueblo griego. Los dorios causan un retroceso civilizatorio de ~3 siglos.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Siglo IX a.C.</div>
+      <div class="timeline-title">Licurgo y la Constitución Espartana</div>
+      <div class="timeline-text">Licurgo formaliza las costumbres espartanas. Se establece la monarquía dual (Agidas y Euroróntidas), la Gerusia, la Apella y los cinco Éforos.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Siglo VIII a.C.</div>
+      <div class="timeline-title">Consolidación de las Polis</div>
+      <div class="timeline-text">Las pequeñas comunidades griegas evolucionan hacia ciudades-estado. Se diversifica la economía y crece la clase comerciante que desafía a la aristocracia.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Siglo VII a.C.</div>
+      <div class="timeline-title">Código de Dracón</div>
+      <div class="timeline-text">Primera ley escrita en Atenas. Pena de muerte para casi todos los delitos. Aunque severo, representa un avance: termina con las venganzas privadas y hace pública la acción penal del Estado.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Siglo VI a.C.</div>
+      <div class="timeline-title">Reformas de Solón</div>
+      <div class="timeline-text">Derogación de leyes draconianas, abolición de prisión por deudas, derecho hereditario femenino, primera ley de testamentos, participación política para ciudadanos pobres, impuestos proporcionales.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Siglo V a.C.</div>
+      <div class="timeline-title">Apogeo democrático ateniense</div>
+      <div class="timeline-text">Surge el nuevo sistema político pleno. El electorado se divide en 10 tribus. Florecen la Bulé, el Tribunal de los Heliastas y la Asamblea Popular (Eclasia).</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Período indefinido</div>
+      <div class="timeline-title">Leyes de Gortina (Creta) y Rodias</div>
+      <div class="timeline-text">En Creta se encuentran leyes con derechos equitativos entre cónyuges. En Rodas nace la legislación comercial más importante de la Antigüedad (seguro marítimo, derecho de echazón).</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--gold-light);"></div>
+      <div class="timeline-date">Legado perdurable</div>
+      <div class="timeline-title">Influencia en el mundo moderno</div>
+      <div class="timeline-text">Los principios de participación ciudadana, leyes escritas accesibles al pueblo y separación de poderes informan los sistemas constitucionales contemporáneos en todo el mundo.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= SECCIÓN: LEYES ======= -->
+<div class="section" id="section-leyes">
+  <div class="section-title">Sistemas jurídicos comparados</div>
+  <div class="section-desc">Comprende las diferencias entre Atenas, Esparta y otros aportes griegos.</div>
+
+  <div class="accordion">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      🏺 Constitución Espartana <span class="accordion-arrow">▲</span>
+    </div>
+    <div class="accordion-body open">
+      Compuesta por <strong>cuatro elementos</strong>:<br><br>
+      <strong>1. Monarquía Dual</strong> — Dos reyes hereditarios (casas Agidas y Euroróntidas). Jefes militares supremos.<br><br>
+      <strong>2. Gerusia (Consejo)</strong> — 28 nobles mayores de 60 años + los 2 reyes. Preparaban asuntos para la Asamblea.<br><br>
+      <strong>3. Apella (Asamblea Popular)</strong> — Espartanos mayores de 30 años. Reuniones mensuales. Votaban por aclamación.<br><br>
+      <strong>4. Los cinco Éforos</strong> — Elegidos por un año. Controlaban la moral de todos, incluidos los reyes. También ejercían relaciones internacionales.
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header closed" onclick="toggleAccordion(this)">
+      🦉 Democracia Ateniense <span class="accordion-arrow">▲</span>
+    </div>
+    <div class="accordion-body">
+      El electorado estaba dividido en <strong>10 tribus</strong>, cada una aportaba un regimiento para la defensa. Los cargos eran:<br><br>
+      • <strong>Estrategas</strong>: máximos dirigentes de la polis<br>
+      • <strong>Arcontes</strong>: culto y asuntos administrativos<br>
+      • <strong>Bulé</strong>: ~6000 ciudadanos mayores de 30 años, elaboraban leyes<br>
+      • <strong>Tribunal de los Heliastas</strong>: ciudadanos mayores de 15 años, juzgaban casos civiles y penales<br>
+      • <strong>Eclasia</strong>: Asamblea Popular, votaban todas las leyes
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header closed" onclick="toggleAccordion(this)">
+      ⚡ Código de Dracón (s. VII a.C.) <span class="accordion-arrow">▲</span>
+    </div>
+    <div class="accordion-body">
+      <strong>Avances:</strong><br>
+      • Primera ley escrita accesible a todo el pueblo<br>
+      • La acción penal pasa del ámbito privado al Estado (termina con venganzas privadas)<br><br>
+      <strong>Críticas:</strong><br>
+      • Pena de muerte para casi todos los delitos (incluso robar un repollo)<br>
+      • No mejoraron la situación económica del pueblo<br>
+      • Dracón justificó su severidad diciendo que los delitos pequeños la merecían y que no tenía castigos más grandes para los crímenes mayores<br><br>
+      <strong>Paralelo con Roma:</strong> Representó el mismo avance que la Ley de las XII Tablas.
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header closed" onclick="toggleAccordion(this)">
+      🌿 Código de Solón — Reformas <span class="accordion-arrow">▲</span>
+    </div>
+    <div class="accordion-body">
+      <strong>Derecho Público:</strong><br>
+      • Derogó las leyes draconianas (excepto las de homicidio)<br>
+      • Amplió la participación política a ciudadanos pobres<br>
+      • Impuestos proporcionales a la clase social<br>
+      • Derechos políticos en razón directa al monto del impuesto<br><br>
+      <strong>Derecho Privado:</strong><br>
+      • Abolió la prisión por deudas<br>
+      • Abolió el derecho exclusivo del primogénito a heredar<br>
+      • Reconoció herencia por línea femenina<br>
+      • Primera ley de testamentos<br>
+      • Prohibió a los padres vender a sus hijos<br>
+      • Aumentó penas por rapto y violación<br>
+      • Educación del Estado para huérfanos de guerra
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header closed" onclick="toggleAccordion(this)">
+      🌊 Leyes de Gortina y Rodias <span class="accordion-arrow">▲</span>
+    </div>
+    <div class="accordion-body">
+      <strong>Gortina (Isla de Creta):</strong><br>
+      • Derechos casi idénticos para ambos cónyuges<br>
+      • En asuntos patrimoniales y divorcio<br>
+      • Permitían la rebelión contra el gobierno prevaricador<br>
+      • Regulaban la sodomía · Desconocían el testamento<br><br>
+      <strong>Rodas (Isla de Rodas):</strong><br>
+      • Legislación comercial más importante de la Antigüedad<br>
+      • Origen del <strong>seguro marítimo</strong><br>
+      • Origen del <strong>derecho de echazón</strong><br>
+      • Normas surgidas de decisiones casuísticas y arbitrajes
+    </div>
+  </div>
+</div>
+
+<!-- ======= SECCIÓN: QUIZ ======= -->
+<div class="section" id="section-quiz">
+  <div class="section-title">Autoevaluación</div>
+  <div class="section-desc">Pon a prueba tu conocimiento antes de redactar el ensayo. 8 preguntas.</div>
+
+  <div class="quiz-score" id="quizScore">
+    <div class="score-number" id="scoreNum">0/8</div>
+    <div class="score-label">respuestas correctas</div>
+    <button class="btn-reset" onclick="resetQuiz()">REINTENTAR</button>
+  </div>
+
+  <div id="quizContainer">
+
+    <div class="quiz-card" data-q="0">
+      <div class="quiz-q-number">Pregunta 1 de 8</div>
+      <div class="quiz-question">¿Qué característica geográfica contribuyó a que Grecia no formara un Estado Unitario en la Antigüedad?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,0,true)">Su superficie quebrada y montañosa con pequeños valles aislados</div>
+        <div class="quiz-option" onclick="answerQ(this,0,false)">La falta de ríos navegables en su territorio</div>
+        <div class="quiz-option" onclick="answerQ(this,0,false)">Su clima extremadamente frío que dificultaba las comunicaciones</div>
+        <div class="quiz-option" onclick="answerQ(this,0,false)">La escasez de tierras fértiles para cultivar</div>
+      </div>
+      <div class="quiz-feedback" id="fb-0">✅ Correcto. La geografía montañosa creó valles aislados que favorecieron ciudades-estado independientes, mientras el mar facilitó el comercio (Guier, 1989).</div>
+    </div>
+
+    <div class="quiz-card" data-q="1">
+      <div class="quiz-q-number">Pregunta 2 de 8</div>
+      <div class="quiz-question">¿Cuál fue la primera invasión migratoria que conformó el pueblo griego?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,1,false)">Los aqueos</div>
+        <div class="quiz-option" onclick="answerQ(this,1,true)">Los jonios</div>
+        <div class="quiz-option" onclick="answerQ(this,1,false)">Los dorios</div>
+        <div class="quiz-option" onclick="answerQ(this,1,false)">Los elios</div>
+      </div>
+      <div class="quiz-feedback" id="fb-1">✅ Correcto. Los jonios fueron los primeros, conquistaron a los pelasgos y se mezclaron con ellos (Fournier, 2010).</div>
+    </div>
+
+    <div class="quiz-card" data-q="2">
+      <div class="quiz-q-number">Pregunta 3 de 8</div>
+      <div class="quiz-question">¿Cuál de estos NO es un rasgo del espíritu democrático griego según las fuentes del curso?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,2,false)">No existió casta sacerdotal que monopolizara el poder social</div>
+        <div class="quiz-option" onclick="answerQ(this,2,false)">Los reyes no tenían carácter divino</div>
+        <div class="quiz-option" onclick="answerQ(this,2,true)">El Derecho tenía origen divino, otorgado por los dioses al Estado</div>
+        <div class="quiz-option" onclick="answerQ(this,2,false)">El pueblo participó en los asuntos públicos desde el comienzo</div>
+      </div>
+      <div class="quiz-feedback" id="fb-2">✅ Correcto. Precisamente lo opuesto: "Tampoco existió la concepción divina del Derecho" (Fournier, 2010). Ese era un rasgo de otras civilizaciones como la judía.</div>
+    </div>
+
+    <div class="quiz-card" data-q="3">
+      <div class="quiz-q-number">Pregunta 4 de 8</div>
+      <div class="quiz-question">La Constitución espartana se componía de cuatro elementos. ¿Cuál de los siguientes NO pertenece a esos cuatro?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,3,false)">Monarquía dual (dos reyes)</div>
+        <div class="quiz-option" onclick="answerQ(this,3,false)">Los cinco Éforos</div>
+        <div class="quiz-option" onclick="answerQ(this,3,true)">El Tribunal de los Heliastas</div>
+        <div class="quiz-option" onclick="answerQ(this,3,false)">La Gerusia o Consejo</div>
+      </div>
+      <div class="quiz-feedback" id="fb-3">✅ Correcto. El Tribunal de los Heliastas era una institución ateniense, no espartana. La Constitución espartana tenía: monarquía dual, Gerusia, Apella y los Éforos (Guier, 1989).</div>
+    </div>
+
+    <div class="quiz-card" data-q="4">
+      <div class="quiz-q-number">Pregunta 5 de 8</div>
+      <div class="quiz-question">¿Cuál fue el principal avance del Código de Dracón en materia penal?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,4,false)">Eliminó la pena de muerte para los delitos menores</div>
+        <div class="quiz-option" onclick="answerQ(this,4,true)">La acción pública del Estado terminó con las venganzas privadas</div>
+        <div class="quiz-option" onclick="answerQ(this,4,false)">Estableció juicios por jurado para todos los ciudadanos</div>
+        <div class="quiz-option" onclick="answerQ(this,4,false)">Reconoció derechos igualitarios para esclavos y ciudadanos</div>
+      </div>
+      <div class="quiz-feedback" id="fb-4">✅ Correcto. Aunque las leyes eran severas, representaron un avance: la acción penal pasó al Estado, terminando con las venganzas privadas (Fournier, 2010).</div>
+    </div>
+
+    <div class="quiz-card" data-q="5">
+      <div class="quiz-q-number">Pregunta 6 de 8</div>
+      <div class="quiz-question">¿Qué institución jurídica innovadora surgió de las Leyes Rodias?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,5,false)">El derecho de testamento hereditario</div>
+        <div class="quiz-option" onclick="answerQ(this,5,false)">La abolición de la esclavitud por deudas</div>
+        <div class="quiz-option" onclick="answerQ(this,5,true)">El seguro marítimo y el derecho de echazón</div>
+        <div class="quiz-option" onclick="answerQ(this,5,false)">La igualdad de derechos entre cónyuges</div>
+      </div>
+      <div class="quiz-feedback" id="fb-5">✅ Correcto. De las Leyes Rodias surgieron el seguro marítimo y el derecho de echazón, la legislación comercial más importante de la Edad Antigua (Fournier, 2010).</div>
+    </div>
+
+    <div class="quiz-card" data-q="6">
+      <div class="quiz-q-number">Pregunta 7 de 8</div>
+      <div class="quiz-question">Una de las reformas más importantes de Solón en el Derecho Privado fue:</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,6,false)">Establecer la pena de muerte para los deudores del Estado</div>
+        <div class="quiz-option" onclick="answerQ(this,6,true)">Abolir la prisión por deudas y el derecho exclusivo del primogénito a heredar</div>
+        <div class="quiz-option" onclick="answerQ(this,6,false)">Crear los tribunales de los Éforos para asuntos civiles</div>
+        <div class="quiz-option" onclick="answerQ(this,6,false)">Prohibir las actividades comerciales a los ciudadanos de clase baja</div>
+      </div>
+      <div class="quiz-feedback" id="fb-6">✅ Correcto. Solón abolió la prisión por deudas, el derecho exclusivo del primogénito, reconoció herencia por línea femenina y creó la primera ley de testamentos (Fournier, 2010).</div>
+    </div>
+
+    <div class="quiz-card" data-q="7">
+      <div class="quiz-q-number">Pregunta 8 de 8</div>
+      <div class="quiz-question">Según Fournier (2010), ¿en qué sentido Grecia es la "fuente primaria" del Derecho moderno?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,7,false)">Porque desarrolló el primer código civil de la historia</div>
+        <div class="quiz-option" onclick="answerQ(this,7,false)">Porque creó el sistema de juicios de doce miembros adoptado universalmente</div>
+        <div class="quiz-option" onclick="answerQ(this,7,true)">Porque es el origen del Derecho Público y los gobiernos organizados con base en la intervención ciudadana</div>
+        <div class="quiz-option" onclick="answerQ(this,7,false)">Porque estableció el primer sistema de impuestos progresivos del mundo</div>
+      </div>
+      <div class="quiz-feedback" id="fb-7">✅ Correcto. Grecia, especialmente Atenas, es "la fuente primaria de nuestro Derecho Público, de los gobiernos modernos organizados a base de la intervención de los ciudadanos en su manejo" (Fournier, 2010).</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======= SECCIÓN: FUENTES ======= -->
+<div class="section" id="section-fuentes">
+  <div class="section-title">Fuentes bibliográficas</div>
+  <div class="section-desc">Referencias para citar correctamente en formato APA 7ª edición.</div>
+
+  <div class="card highlight">
+    <div class="card-title"><span class="icon">⭐</span> Fuente obligatoria</div>
+    <p>Fioravanti, M. (2011). <em>Constitución. De la Antigüedad a nuestros días</em>. Editorial Trotta. <a style="color:var(--navy);">https://elibro.net/es/ereader/ufidelitas/134322?page=15</a></p>
+  </div>
+
+  <div class="source-item">
+    <strong>Guier Esquivel, J. (1989)</strong>
+    Guier, J. (1989). <em>Historia del Derecho</em> (2.ª ed.). EUNED. [pp. 95, 98-104, 142, 149, 152, 154, 155]
+  </div>
+
+  <div class="source-item">
+    <strong>Fournier Acuña, F. (2010)</strong>
+    Fournier Acuña, F. (2010). <em>Historia del Derecho</em> (4.ª ed.). Editorial Juricentro. [pp. 41-43, 62-63, 65, 67, 69-70]
+  </div>
+
+  <div class="source-item">
+    <strong>León, C. A. & Cisneros, S. C. (2018)</strong>
+    León, C. A., y Cisneros, S. C. (2018). <em>Historia del Derecho</em>. Corporación de Estudios y Publicaciones. https://elibro.net/es/ereader/ufidelitas/171989
+  </div>
+
+  <div class="sep"></div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📌</span> Cómo citar en el texto (APA 7ª)</div>
+    <p style="margin-bottom:8px;"><strong>Una cita directa:</strong><br>"texto exacto" (Fournier Acuña, 2010, p. 62)</p>
+    <p style="margin-bottom:8px;"><strong>Una paráfrasis:</strong><br>Según Guier (1989), la geografía montañosa de Grecia...</p>
+    <p><strong>Dos autores:</strong><br>León y Cisneros (2018) afirman que...</p>
+  </div>
+
+  <div class="card success">
+    <div class="card-title"><span class="icon">✍️</span> Tip para el ensayo</div>
+    <p>Usa al menos 3 citas con autores distintos para demostrar investigación. Combina citas directas (entre comillas) con paráfrasis para enriquecer tu argumentación y evitar el plagio.</p>
+  </div>
+</div>
+
+</main>
+
+<div class="floating-score" id="floatingScore">
+  0/8<span>Quiz</span>
+</div>
+
+<script>
+  // TAB NAVIGATION
+  const tabs = document.querySelectorAll('.tab');
+  const sections = document.querySelectorAll('.section');
+  const visited = new Set(['intro']);
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      tabs.forEach(t => t.classList.remove('active'));
+      sections.forEach(s => s.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('section-' + target).classList.add('active');
+      visited.add(target);
+      updateProgress();
+    });
+  });
+
+  function updateProgress() {
+    const total = tabs.length;
+    const pct = Math.round((visited.size / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '%';
+  }
+
+  // ACCORDION
+  function toggleAccordion(header) {
+    const body = header.nextElementSibling;
+    if (body.classList.contains('open')) {
+      body.classList.remove('open');
+      header.classList.add('closed');
+    } else {
+      body.classList.add('open');
+      header.classList.remove('closed');
+    }
+  }
+
+  // CONCEPT REVEAL
+  function revealConcept(el) {
+    el.classList.toggle('revealed');
+  }
+
+  // QUIZ
+  let quizAnswers = 0;
+  let quizTotal = 0;
+  const quizDone = new Array(8).fill(false);
+
+  function answerQ(optionEl, qIdx, isCorrect) {
+    if (quizDone[qIdx]) return;
+    quizDone[qIdx] = true;
+    quizTotal++;
+
+    const options = optionEl.parentElement.querySelectorAll('.quiz-option');
+    const fb = document.getElementById('fb-' + qIdx);
+
+    options.forEach(o => o.classList.add('disabled'));
+
+    if (isCorrect) {
+      optionEl.classList.add('correct');
+      quizAnswers++;
+      fb.classList.add('correct-fb');
+      fb.textContent = fb.textContent; // keep original
+    } else {
+      optionEl.classList.add('wrong');
+      fb.classList.remove('correct-fb');
+      fb.classList.add('wrong-fb');
+      fb.textContent = '❌ Incorrecto. ' + fb.textContent.replace('✅ Correcto. ', '');
+      // show correct
+      options.forEach(o => {
+        if (!o.classList.contains('wrong') && !o.classList.contains('disabled-placeholder')) {
+          // find the correct one
+        }
+      });
+    }
+
+    fb.classList.add('show');
+    document.getElementById('floatingScore').innerHTML = quizAnswers + '/8<span>Quiz</span>';
+
+    if (quizTotal === 8) {
+      setTimeout(() => {
+        document.getElementById('scoreNum').textContent = quizAnswers + '/8';
+        document.getElementById('quizScore').classList.add('show');
+        visited.add('quiz');
+        updateProgress();
+      }, 600);
+    }
+  }
+
+  function resetQuiz() {
+    quizAnswers = 0;
+    quizTotal = 0;
+    quizDone.fill(false);
+    document.getElementById('quizScore').classList.remove('show');
+    document.getElementById('floatingScore').innerHTML = '0/8<span>Quiz</span>';
+
+    document.querySelectorAll('.quiz-option').forEach(o => {
+      o.classList.remove('correct', 'wrong', 'disabled');
+    });
+    document.querySelectorAll('.quiz-feedback').forEach(fb => {
+      fb.classList.remove('show', 'correct-fb', 'wrong-fb');
+    });
+    // Restore correct feedback text
+    const correctTexts = [
+      '✅ Correcto. La geografía montañosa creó valles aislados que favorecieron ciudades-estado independientes, mientras el mar facilitó el comercio (Guier, 1989).',
+      '✅ Correcto. Los jonios fueron los primeros, conquistaron a los pelasgos y se mezclaron con ellos (Fournier, 2010).',
+      '✅ Correcto. Precisamente lo opuesto: "Tampoco existió la concepción divina del Derecho" (Fournier, 2010). Ese era un rasgo de otras civilizaciones como la judía.',
+      '✅ Correcto. El Tribunal de los Heliastas era una institución ateniense, no espartana. La Constitución espartana tenía: monarquía dual, Gerusia, Apella y los Éforos (Guier, 1989).',
+      '✅ Correcto. Aunque las leyes eran severas, representaron un avance: la acción penal pasó al Estado, terminando con las venganzas privadas (Fournier, 2010).',
+      '✅ Correcto. De las Leyes Rodias surgieron el seguro marítimo y el derecho de echazón, la legislación comercial más importante de la Edad Antigua (Fournier, 2010).',
+      '✅ Correcto. Solón abolió la prisión por deudas, el derecho exclusivo del primogénito, reconoció herencia por línea femenina y creó la primera ley de testamentos (Fournier, 2010).',
+      '✅ Correcto. Grecia, especialmente Atenas, es "la fuente primaria de nuestro Derecho Público, de los gobiernos modernos organizados a base de la intervención de los ciudadanos en su manejo" (Fournier, 2010).'
+    ];
+    correctTexts.forEach((t, i) => {
+      const fb = document.getElementById('fb-' + i);
+      if (fb) fb.textContent = t;
+    });
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>
